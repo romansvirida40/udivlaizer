@@ -127,6 +127,8 @@ private:
     udv::IconButton randomBtn { udv::icons::Id::Dice, udv::ru ("Случайный пресет") }, saveBtn { udv::icons::Id::Save, udv::ru ("Сохранить пресет") },
                     menuBtn { udv::icons::Id::Dots, udv::ru ("Сохранить как, переименовать, удалить, папка") };
     juce::TextButton aBtn { "A" }, bBtn { "B" }, copyAbBtn { "A > B" };
+    juce::TextButton artistBtn { "ARTIST" };    // reverb + delay modes in the style of an artist
+    void showArtistMenu();
     udv::IconButton undoBtn { udv::icons::Id::Undo, udv::ru ("Отменить") }, redoBtn { udv::icons::Id::Redo, udv::ru ("Повторить") };
     std::unique_ptr<udv::PillSlider> outSlider;
     std::unique_ptr<udv::PowerButton> bypassBtn;

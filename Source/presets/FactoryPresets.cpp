@@ -6,7 +6,7 @@ namespace udv
 {
 juce::StringArray presetCategories()
 {
-    return { "Init", "Room", "Hall", "Plate", "Chamber", "Cathedral", "Sanctuary", "Palace", "Ambience", "Space", "Delay", "Combo" };
+    return { "Init", "Room", "Hall", "Plate", "Chamber", "Cathedral", "Sanctuary", "Palace", "Ambience", "Space", "Delay", "Combo", "Artist" };
 }
 
 const std::vector<FactoryPreset>& getFactoryPresets()
@@ -97,8 +97,69 @@ const std::vector<FactoryPreset>& getFactoryPresets()
         { "Cathedral Shimmer", "Combo", { {"routing", 2}, {"rv_algo", 18}, {"rv_decay", 9.0f}, {"rv_mix", 0.45f}, {"dl_mode", 5}, {"dl_pitch", 12}, {"dl_style", 3}, {"dl_division", 11}, {"dl_feedback", 0.5f}, {"dl_mix", 0.3f} } },
         { "Vintage Studio", "Combo", { {"routing", 1}, {"rv_algo", 3}, {"rv_color", 0}, {"rv_decay", 1.4f}, {"rv_mix", 0.25f}, {"dl_mode", 2}, {"dl_style", 0}, {"dl_division", 8}, {"dl_feedback", 0.3f}, {"dl_mix", 0.22f} } },
         { "Sanctuary Echoes", "Combo", { {"routing", 0}, {"rv_algo", 8}, {"rv_decay", 5.0f}, {"rv_mix", 0.38f}, {"dl_mode", 7}, {"dl_style", 4}, {"dl_division", 11}, {"dl_feedback", 0.45f}, {"dl_mix", 0.3f} } },
+
+        // ---------------- Artist modes: reverb + delay "in the style of" (an interpretation of the
+        // genre sound, not the artists' actual sessions). Vocal-insert levels; both engines set.
+        { "Nettspend Type", "Artist", { {"routing", 0}, {"wide", 0.35f},
+            {"rv_algo", 11}, {"rv_decay", 0.9f}, {"rv_size", 0.35f}, {"rv_mix", 0.22f}, {"rv_predelay", 10}, {"rv_low_cut", 220},
+            {"dl_mode", 1}, {"dl_style", 1}, {"dl_division", 8}, {"dl_spread", 0.35f}, {"dl_feedback", 0.25f}, {"dl_mix", 0.18f},
+            {"dl_low_cut", 300}, {"dl_high_cut", 8000}, {"dl_duck", 0.4f} } },
+        { "OsamaSon Type", "Artist", { {"routing", 1}, {"wide", 0.2f},
+            {"rv_algo", 10}, {"rv_decay", 0.7f}, {"rv_size", 0.3f}, {"rv_mix", 0.18f}, {"rv_color", 1}, {"rv_low_cut", 300},
+            {"dl_mode", 18}, {"dl_style", 0}, {"dl_division", 8}, {"dl_feedback", 0.3f}, {"dl_drive", 0.7f}, {"dl_mix", 0.2f},
+            {"dl_low_cut", 400}, {"dl_high_cut", 6000} } },
+        { "FENDIGLOCK Type", "Artist", { {"routing", 0}, {"wide", 0.4f},
+            {"rv_algo", 7}, {"rv_decay", 2.2f}, {"rv_size", 0.55f}, {"rv_mix", 0.25f}, {"rv_predelay", 25}, {"rv_low_cut", 250}, {"rv_mod_depth", 0.3f},
+            {"dl_mode", 0}, {"dl_style", 3}, {"dl_division", 11}, {"dl_feedback", 0.35f}, {"dl_age", 0.25f}, {"dl_mix", 0.2f}, {"dl_low_cut", 300} } },
+        { "AUGUST Type", "Artist", { {"routing", 2}, {"wide", 0.3f},
+            {"rv_algo", 9}, {"rv_decay", 3.5f}, {"rv_size", 0.75f}, {"rv_mix", 0.32f}, {"rv_color", 0}, {"rv_high_shelf", -6}, {"rv_mod_depth", 0.4f},
+            {"dl_mode", 17}, {"dl_style", 0}, {"dl_division", 13}, {"dl_feedback", 0.45f}, {"dl_wow", 0.4f}, {"dl_mix", 0.22f} } },
+        { "Pittkiid Type", "Artist", { {"routing", 0}, {"wide", 0.45f},
+            {"rv_algo", 5}, {"rv_decay", 4.0f}, {"rv_size", 0.7f}, {"rv_mix", 0.3f}, {"rv_predelay", 20}, {"rv_low_cut", 250},
+            {"dl_mode", 4}, {"dl_style", 3}, {"dl_division", 10}, {"dl_feedback", 0.4f}, {"dl_detune", 8}, {"dl_mix", 0.2f} } },
+        { "pradabagshawty Type", "Artist", { {"routing", 0}, {"wide", 0.3f},
+            {"rv_algo", 13}, {"rv_decay", 3.0f}, {"rv_size", 0.7f}, {"rv_mix", 0.3f}, {"rv_predelay", 30}, {"rv_low_cut", 250}, {"rv_high_shelf", -3}, {"rv_mod_depth", 0.5f},
+            {"dl_mode", 1}, {"dl_style", 3}, {"dl_division", 11}, {"dl_feedback", 0.35f}, {"dl_diff_amount", 0.4f}, {"dl_mix", 0.18f}, {"dl_duck", 0.5f} } },
+        { "Ken Carson Type", "Artist", { {"routing", 0}, {"wide", 0.25f},
+            {"rv_algo", 12}, {"rv_decay", 0.8f}, {"rv_size", 0.3f}, {"rv_mix", 0.18f}, {"rv_low_cut", 300}, {"rv_high_cut", 9000},
+            {"dl_mode", 3}, {"dl_style", 0}, {"dl_division", 5}, {"dl_feedback", 0.2f}, {"dl_mix", 0.15f}, {"dl_low_cut", 350} } },
+        { "Yeat Type", "Artist", { {"routing", 0}, {"wide", 0.4f},
+            {"rv_algo", 11}, {"rv_decay", 1.6f}, {"rv_size", 0.45f}, {"rv_mix", 0.2f}, {"rv_low_cut", 250},
+            {"dl_mode", 3}, {"dl_style", 3}, {"dl_division", 11}, {"dl_feedback", 0.55f}, {"dl_diff_amount", 0.3f}, {"dl_mix", 0.25f}, {"dl_low_cut", 350}, {"dl_duck", 0.5f} } },
+        { "Destroy Lonely Type", "Artist", { {"routing", 2}, {"wide", 0.35f},
+            {"rv_algo", 13}, {"rv_decay", 5.0f}, {"rv_size", 0.8f}, {"rv_mix", 0.35f}, {"rv_color", 0}, {"rv_low_cut", 200},
+            {"dl_mode", 13}, {"dl_style", 1}, {"dl_division", 10}, {"dl_spread", 0.3f}, {"dl_feedback", 0.5f}, {"dl_mix", 0.22f} } },
+        { "Che Type", "Artist", { {"routing", 1}, {"wide", 0.3f},
+            {"rv_algo", 14}, {"rv_decay", 0.9f}, {"rv_size", 0.4f}, {"rv_mix", 0.25f}, {"rv_low_cut", 300},
+            {"dl_mode", 18}, {"dl_style", 3}, {"dl_division", 8}, {"dl_feedback", 0.35f}, {"dl_drive", 0.5f}, {"dl_mix", 0.18f}, {"dl_low_cut", 400} } },
+        { "fakemink Type", "Artist", { {"routing", 0}, {"wide", 0.2f},
+            {"rv_algo", 6}, {"rv_decay", 0.6f}, {"rv_size", 0.25f}, {"rv_mix", 0.2f},
+            {"dl_mode", 11}, {"dl_style", 0}, {"dl_division", 3}, {"dl_feedback", 0.3f}, {"dl_mix", 0.2f}, {"dl_high_cut", 7000} } },
+        { "Playboi Carti Type", "Artist", { {"routing", 1}, {"wide", 0.3f},
+            {"rv_algo", 9}, {"rv_decay", 2.5f}, {"rv_size", 0.6f}, {"rv_mix", 0.2f}, {"rv_low_cut", 250},
+            {"dl_mode", 2}, {"dl_style", 0}, {"dl_division", 8}, {"dl_feedback", 0.45f}, {"dl_drive", 0.4f}, {"dl_mix", 0.2f} } },
     };
     return bank;
+}
+
+const std::vector<ArtistMode>& getArtistModes()
+{
+    static const std::vector<ArtistMode> modes =
+    {
+        { "Nettspend Type",      "Nettspend",      "короткий глянцевый плейт 0.9 с + стерео-эхо 1/8, шире" },
+        { "OsamaSon Type",       "OsamaSon",       "грязный короткий плейт + перегруженное эхо 1/8 (Fuzz)" },
+        { "FENDIGLOCK Type",     "FENDIGLOCK",     "светлый зал 2.2 с + плёночный пинг-понг 1/4 (клауд / плагг)" },
+        { "AUGUST Type",         "AUGUST",         "тёмный грязный зал 3.5 с + дешёвая плёнка 1/4D (гот / эмо)" },
+        { "Pittkiid Type",       "Pittkiid",       "хорус-пространство 4 с + призрачный пинг-понг 1/8D" },
+        { "pradabagshawty Type", "pradabagshawty", "мягкое облако 3 с + чистый пинг-понг 1/4 (dream plugg)" },
+        { "Ken Carson Type",     "Ken Carson",     "плотная комната 0.8 с + цифровое эхо 1/16 (rage)" },
+        { "Yeat Type",           "Yeat",           "плейт 1.6 с + длинные синхронные повторы 1/4" },
+        { "Destroy Lonely Type", "Destroy Lonely", "тёмное размытое облако 5 с + аналоговое эхо 1/8D" },
+        { "Che Type",            "Che",            "металлический нелинейный хвост + перегруженный пинг-понг" },
+        { "fakemink Type",       "fakemink",       "маленькая комната + lo-fi стаккато 1/16T" },
+        { "Playboi Carti Type",  "Playboi Carti",  "грязный зал 2.5 с + BBD-эхо 1/8 с перегрузом" },
+    };
+    return modes;
 }
 
 } // namespace udv

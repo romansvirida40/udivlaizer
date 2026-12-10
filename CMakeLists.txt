@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(UDIVLAIZER VERSION 1.4.0 LANGUAGES C CXX)
+project(UDIVLAIZER VERSION 1.5.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -123,7 +123,7 @@ if (UDV_BUILD_TOOLS)
     target_include_directories(udv_snapshot PRIVATE Source)
     target_compile_definitions(udv_snapshot PRIVATE
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
-        JucePlugin_Name="UDIVLAIZER" JucePlugin_VersionString="1.4.0"
+        JucePlugin_Name="UDIVLAIZER" JucePlugin_VersionString="1.5.0"
         UDV_SNAPSHOT_TOOL=1)
     target_link_libraries(udv_snapshot PRIVATE udv_dsp udv_assets juce::juce_audio_utils juce::juce_audio_processors juce::juce_dsp
                                        juce::juce_recommended_config_flags)

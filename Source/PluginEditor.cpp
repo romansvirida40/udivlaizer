@@ -474,6 +474,12 @@ UdivlaizerEditor::UdivlaizerEditor (UdivlaizerProcessor& p) : AudioProcessorEdit
     nextBtn.onClick = [this] { proc.presets.next(); };
     randomBtn.onClick = [this] { proc.presets.random(); };
     presetBtn.onClick = [this] { showPresetMenu(); };
+    content.addAndMakeVisible (artistBtn);
+    artistBtn.setClickingTogglesState (false);
+    artistBtn.getProperties().set ("accent", (juce::int64) theme::rose.getARGB());
+    artistBtn.getProperties().set ("tiny", true);
+    artistBtn.setTooltip (ru ("Режим артиста: реверберация и дилей в духе Nettspend, OsamaSon, FENDIGLOCK, AUGUST, Pittkiid, pradabagshawty и других.\nСтавит обе секции сразу; это интерпретация жанрового звучания, не копия сессий."));
+    artistBtn.onClick = [this] { showArtistMenu(); };
     menuBtn.onClick = [this] { showFileMenu(); };
     saveBtn.onClick = [this]
     {
@@ -673,11 +679,12 @@ void UdivlaizerEditor::layoutContent()
 
     // header
     prevBtn.setBounds (336, 15, 26, 26);
-    presetBtn.setBounds (364, 14, 268, 28);
-    nextBtn.setBounds (634, 15, 26, 26);
-    randomBtn.setBounds (670, 15, 26, 26);
-    saveBtn.setBounds (698, 15, 26, 26);
-    menuBtn.setBounds (726, 15, 26, 26);
+    presetBtn.setBounds (364, 14, 200, 28);
+    nextBtn.setBounds (566, 15, 26, 26);
+    randomBtn.setBounds (602, 15, 26, 26);
+    saveBtn.setBounds (630, 15, 26, 26);
+    menuBtn.setBounds (658, 15, 26, 26);
+    artistBtn.setBounds (693, 16, 60, 24);
     aBtn.setBounds (778, 16, 26, 24);
     bBtn.setBounds (806, 16, 26, 24);
     copyAbBtn.setBounds (836, 16, 40, 24);
@@ -781,7 +788,8 @@ void UdivlaizerEditor::paintChrome (juce::Graphics& g, int which)
         };
         capsule ({ 330.0f, 11.0f, 428.0f, 34.0f });
         g.setColour (juce::Colours::white.withAlpha (0.08f));
-        g.drawVerticalLine (665, 18.0f, 38.0f);
+        g.drawVerticalLine (597, 18.0f, 38.0f);
+        g.drawVerticalLine (688, 18.0f, 38.0f);
         capsule ({ 772.0f, 11.0f, 108.0f, 34.0f });
         capsule ({ 886.0f, 11.0f, 62.0f, 34.0f });
         return;
@@ -830,6 +838,7 @@ void UdivlaizerEditor::updatePresetLabel()
     if (pm.getCurrentIndex() >= 0 && pm.getCurrentIndex() < (int) pm.getPresets().size())
         cat = pm.getPresets()[(size_t) pm.getCurrentIndex()].category;
     presetBtn.set (pm.getCurrentName(), cat, pm.isModified());
+    artistBtn.setToggleState (cat == "Artist", juce::dontSendNotification);
     aBtn.setToggleState (pm.getABSlot() == 0, juce::dontSendNotification);
     bBtn.setToggleState (pm.getABSlot() == 1, juce::dontSendNotification);
 }
@@ -849,6 +858,27 @@ void UdivlaizerEditor::showPresetMenu()
         menu.addSubMenu (c, sub);
     }
     menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (presetBtn),
+                        [this] (int r) { if (r > 0) proc.presets.loadPreset (r - 1); });
+}
+
+void UdivlaizerEditor::showArtistMenu()
+{
+    auto& pm = proc.presets;
+    juce::PopupMenu menu;
+    menu.addSectionHeader (ru ("Reverb + Delay в стиле артиста"));
+    const auto& ps = pm.getPresets();
+    for (const auto& a : getArtistModes())
+        for (int i = 0; i < (int) ps.size(); ++i)
+            if (ps[(size_t) i].factory && ps[(size_t) i].name == a.preset)
+            {
+                juce::PopupMenu::Item it (juce::String::fromUTF8 (a.artist) + juce::String::fromUTF8 ("   \xc2\xb7   ") + juce::String::fromUTF8 (a.description));
+                it.itemID = i + 1;
+                it.isTicked = i == pm.getCurrentIndex();
+                menu.addItem (it);
+            }
+    menu.addSeparator();
+    menu.addItem (-1, ru ("Это интерпретация жанра, а не настройки из сессий артистов"), false);
+    menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (artistBtn).withMinimumWidth (420),
                         [this] (int r) { if (r > 0) proc.presets.loadPreset (r - 1); });
 }
 

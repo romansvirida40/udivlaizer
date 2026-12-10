@@ -14,6 +14,10 @@ struct FactoryPreset
 };
 
 const std::vector<FactoryPreset>& getFactoryPresets();
+
+/** Artist modes (the ARTIST button): factory preset name, artist, short description (UTF-8). */
+struct ArtistMode { const char* preset; const char* artist; const char* description; };
+const std::vector<ArtistMode>& getArtistModes();
 juce::StringArray presetCategories();
 
 class PresetManager : public juce::ChangeBroadcaster

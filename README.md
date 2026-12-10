@@ -51,7 +51,7 @@ Source/
     Router.*            Routing Engine: последовательная/параллельная схема, mix, bypass, лимитер
   Parameters.*          91 параметр (APVTS), форматирование значений, кэш атомарных указателей
   PluginProcessor.*     аудиопроцессор, состояние, телеметрия для UI (lock-free атомики)
-  presets/              Preset Manager + 58 заводских пресетов в 12 категориях
+  presets/              Preset Manager + 70 заводских пресетов в 13 категориях
   ui/                   LookAndFeel, Theme (шрифты, стекло, зерно), Icons, Controls, Graphs
                         (кривая затухания, таймлайн эхо), HouseVisualizer, PresetBrowser
 assets/                 IBM Plex Sans/Mono (SIL OFL 1.1, лицензия в assets/fonts/OFL.txt),
@@ -224,7 +224,8 @@ Decay задаётся в секундах RT60, и это проверено и
 
 ## 7. Пресеты
 
-- 58 заводских пресетов в категориях Init, Room, Hall, Plate, Chamber, Cathedral, Sanctuary, Palace, Ambience, Space, Delay, Combo.
+- 70 заводских пресетов в категориях Init, Room, Hall, Plate, Chamber, Cathedral, Sanctuary, Palace, Ambience, Space, Delay, Combo, Artist.
+- **Кнопка ARTIST** (в шапке, справа от меню пресета) — режимы Reverb + Delay в стиле артистов: Nettspend, OsamaSon, FENDIGLOCK, AUGUST, Pittkiid, pradabagshawty, Ken Carson, Yeat, Destroy Lonely, Che, fakemink, Playboi Carti. Выбор ставит обе секции сразу (плюс маршрутизацию и Wide), кнопка подсвечивается, пока активен режим артиста. Режимы — интерпретация жанрового звучания (короткие плейты и стерео-эхо в rage, тёмные размытые хвосты в гот/эмо, мягкие облака в dream plugg), а не настройки из сессий артистов: публичных данных о цепочках их вокала нет. Автотюн и дисторшн сухого вокала плагин не делает — только пространство и эхо.
 - Пользовательские пресеты: сохранить, сохранить как (с категорией), переименовать, удалить, открыть папку.
 - Навигация: предыдущий / следующий / случайный, меню по категориям, браузер.
 - Сравнение A/B с копированием в другой слот. Undo/Redo работает и для загрузки пресетов.

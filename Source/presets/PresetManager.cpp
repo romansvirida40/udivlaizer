@@ -70,7 +70,7 @@ void PresetManager::setCurrent (int index)
 
 juce::String PresetManager::scopeForCategory (const juce::String& category)
 {
-    if (category == "Init" || category == "Combo") return {};
+    if (category == "Init" || category == "Combo" || category == "Artist") return {};
     if (category == "Delay") return "dl_";
     return "rv_";
 }

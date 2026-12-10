@@ -309,6 +309,11 @@ int main (int argc, char** argv)
         }
     }
 
+    // artist mode (ARTIST button lights up, preset capsule shows the mode)
+    loadByName ("pradabagshawty Type");
+    runAudio (proc, *ed, 2.5f, 0.8f);
+    save (*ed, out, "artist_mode");
+
     // 4..8: architectures
     for (auto n : { "Cathedral", "Classic Plate", "Palace", "Sanctuary", "Random Space", "Stone Chamber", "Modern Room" })
     {
