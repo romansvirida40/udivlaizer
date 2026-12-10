@@ -1,0 +1,191 @@
+
+=== Reverb: impulse responses (48 kHz, Decay 2.0 s, Size 60 %) ===
+algorithm        col      peak     RT60   energy   corrLR   makeup*
+Concert Hall     NOW     0.113     1.92   0.8755    0.047     1.000
+Plate            NOW     0.039     2.13   1.1815    0.033     0.512
+Room             NOW     0.130     1.91   0.8499    0.322     0.704
+Chamber          NOW     0.138     1.89   0.8761    0.274     0.804
+Random Space     NOW     0.082     1.97   0.8915    0.097     0.942
+Chorus Space     NOW     0.079     1.98   0.9200    0.025     0.887
+Ambience         NOW     0.193     0.88   0.8507    0.285     0.853
+Bright Hall      NOW     0.086     2.15   0.9696    0.010     0.680
+Sanctuary        NOW     0.061     1.92   0.8693    0.095     1.181
+Dirty Hall       NOW     0.117     1.87   0.8585    0.141     1.071
+Dirty Plate      NOW     0.065     1.88   0.9047   -0.033     0.861
+Smooth Plate     NOW     0.033     1.95   0.9756    0.028     1.004
+Smooth Room      NOW     0.140     1.91   0.9050    0.155     0.982
+Smooth Random    NOW     0.104     2.00   0.8812   -0.145     1.362
+Nonlin           NOW     0.061     1.10   0.8497    0.015     0.833
+Chaotic Chamber  NOW     0.115     1.89   0.9452    0.164     0.775
+Chaotic Hall     NOW     0.109     1.96   0.8857   -0.021     0.977
+Chaotic Neutral  NOW     0.105     2.01   0.9175   -0.053     1.239
+Cathedral        NOW     0.095     1.93   0.8662    0.085     1.639
+Palace           NOW     0.163     1.96   0.8787    0.027     1.322
+
+=== Reverb: Decay tracking (Concert Hall) ===
+  Decay 0.5 s -> measured RT60 0.50 s
+  Decay 1.0 s -> measured RT60 0.97 s
+  Decay 4.0 s -> measured RT60 3.88 s
+  Decay 8.0 s -> measured RT60 7.58 s
+
+=== Reverb: every sample rate x algorithm stable ===
+    44.1 kHz: ok
+    48.0 kHz: ok
+    88.2 kHz: ok
+    96.0 kHz: ok
+   176.4 kHz: ok
+   192.0 kHz: ok
+
+=== Reverb: parameters audibly change the output ===
+  predelay   relative change 1.999
+  decay      relative change 0.233
+  size       relative change 1.822
+  attack     relative change 1.688
+  earlyDiff  relative change 0.957
+  lateDiff   relative change 0.571
+  bassMult   relative change 0.052
+  bassXover  relative change 0.032
+  hfDamp     relative change 0.553
+  highShelf  relative change 0.282
+  highFreq   relative change 0.031
+  modRate    relative change 1.598
+  modDepth   relative change 1.588
+  lowCut     relative change 0.451
+  highCut    relative change 0.970
+  width      relative change 0.364
+  erLevel    relative change 0.125
+  color70s   relative change 1.322
+
+=== Delay: echo timing (100 ms, feedback 0) per mode / style ===
+  Tape            Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad   99.9ms  Rhythm  100.0ms
+  HiFi            Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  BBD             Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  Digital         Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  Ghost           Single   99.7ms  Dual   99.8ms  Ratio   99.8ms  PingPong   99.8ms  Quad   99.7ms  Rhythm  154.6ms
+  Pitch           Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  Reverse Pitch   Single   99.1ms  Dual   95.8ms  Ratio   95.8ms  PingPong   95.8ms  Quad   86.0ms  Rhythm  145.8ms
+  BBD Duck        Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  Clarity         Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  DuckTape        Single  100.1ms  Dual  100.1ms  Ratio  100.0ms  PingPong  100.0ms  Quad   99.9ms  Rhythm  100.0ms
+  PitchDuck       Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  LoFi            Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  Chrome Tape     Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad   99.9ms  Rhythm  100.0ms
+  Analog          Single   99.8ms  Dual   99.8ms  Ratio   99.8ms  PingPong   99.9ms  Quad   99.8ms  Rhythm  100.0ms
+  Telephone       Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  Radio           Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad   99.9ms  Rhythm  100.0ms
+  Oil Can         Single  100.1ms  Dual  100.1ms  Ratio  100.1ms  PingPong  100.1ms  Quad   99.7ms  Rhythm  100.0ms
+  Cheap Tape      Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad   99.6ms  Rhythm  100.1ms
+  Fuzz Echo       Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+  Ambient         Single  100.0ms  Dual  100.0ms  Ratio  100.0ms  PingPong  100.0ms  Quad  100.0ms  Rhythm  100.0ms
+
+=== Delay: Groove timing (Single, 100 ms, groove 50 % -> echoes at 125 / 200 / 325 / 400 ms) ===
+  expected 125.0 ms -> found 125.0 ms (level 0.58)
+  expected 200.0 ms -> found 200.0 ms (level 0.36)
+  expected 325.0 ms -> found 325.1 ms (level 0.24)
+  expected 400.0 ms -> found 400.1 ms (level 0.17)
+
+=== Delay: feedback 120 % (self-oscillation) stays bounded, 20 s noise ===
+  done
+
+=== Delay: tempo division / long times / sample rates ===
+    44.1 kHz 5 s quad tape: peak 0.146 ok
+    48.0 kHz 5 s quad tape: peak 0.131 ok
+    88.2 kHz 5 s quad tape: peak 0.084 ok
+    96.0 kHz 5 s quad tape: peak 0.079 ok
+   176.4 kHz 5 s quad tape: peak 0.047 ok
+   192.0 kHz 5 s quad tape: peak 0.044 ok
+
+=== Delay: parameters audibly change the output (Tape / PingPong) ===
+  time       relative change 2.000
+  feedback   relative change 0.873
+  width      relative change 1.265
+  spread     relative change 0.894
+  crossfeed  relative change 1.568
+  drive      relative change 0.437
+  age        relative change 1.545
+  era        relative change 0.494
+  wow        relative change 2.117
+  flutter    relative change 1.850
+  diffAmount relative change 1.447
+  diffSize   relative change 1.907
+  lowCut     relative change 0.823
+  highCut    relative change 0.527
+  groove     relative change 1.697
+  feel       relative change 2.019
+  accent     relative change 0.515
+  shape(rhythm) relative change 0.558
+  prime      relative change 1.494
+  pattern    relative change 0.854
+  pitch      relative change 1.442
+  duck       wet RMS ducked 0.306 vs 0.557
+  tap3 off   relative change 0.375
+
+=== Random automation stress (every block, 30 s, 48 kHz, 128-sample blocks) ===
+  finite: yes, peak 0.18, largest sample step 0.20
+
+=== CPU (single core, 10 s of stereo audio at 48 kHz, block 256) ===
+  reverb Concert Hall                1.22 % of real time
+  reverb Smooth Plate                1.79 % of real time
+  reverb Cathedral                   2.16 % of real time
+  reverb Nonlin                      1.50 % of real time
+  delay quad Tape                    1.59 % of real time
+  delay quad Ghost                   2.07 % of real time
+  delay quad Reverse Pitch           1.99 % of real time
+
+=== Denormals: 20 s of silence after a burst ===
+  cathedral tail into silence: 2.17 % real time
+
+=== Freeze: reverb (all algorithms) keeps its tail for 8 s ===
+  Concert Hall      1.0 s:  -26.8 dB   8.0 s:  -26.9 dB   (drop 0.1 dB)
+  Plate             1.0 s:  -27.1 dB   8.0 s:  -27.1 dB   (drop -0.0 dB)
+  Room              1.0 s:  -27.6 dB   8.0 s:  -27.6 dB   (drop 0.0 dB)
+  Chamber           1.0 s:  -27.8 dB   8.0 s:  -27.8 dB   (drop 0.1 dB)
+  Random Space      1.0 s:  -26.5 dB   8.0 s:  -26.6 dB   (drop 0.1 dB)
+  Chorus Space      1.0 s:  -26.5 dB   8.0 s:  -26.5 dB   (drop 0.0 dB)
+  Ambience          1.0 s:  -35.7 dB   8.0 s:  -35.8 dB   (drop 0.1 dB)
+  Bright Hall       1.0 s:  -26.3 dB   8.0 s:  -26.4 dB   (drop 0.1 dB)
+  Sanctuary         1.0 s:  -26.3 dB   8.0 s:  -26.4 dB   (drop 0.1 dB)
+  Dirty Hall        1.0 s:  -26.8 dB   8.0 s:  -26.9 dB   (drop 0.1 dB)
+  Dirty Plate       1.0 s:  -27.5 dB   8.0 s:  -27.7 dB   (drop 0.2 dB)
+  Smooth Plate      1.0 s:  -27.3 dB   8.0 s:  -27.5 dB   (drop 0.2 dB)
+  Smooth Room       1.0 s:  -27.3 dB   8.0 s:  -27.4 dB   (drop 0.1 dB)
+  Smooth Random     1.0 s:  -26.6 dB   8.0 s:  -26.9 dB   (drop 0.3 dB)
+  Chaotic Chamber   1.0 s:  -27.4 dB   8.0 s:  -27.4 dB   (drop 0.0 dB)
+  Chaotic Hall      1.0 s:  -26.3 dB   8.0 s:  -26.4 dB   (drop 0.0 dB)
+  Chaotic Neutral   1.0 s:  -26.7 dB   8.0 s:  -26.7 dB   (drop 0.1 dB)
+  Cathedral         1.0 s:  -26.4 dB   8.0 s:  -26.4 dB   (drop 0.0 dB)
+  Palace            1.0 s:  -26.9 dB   8.0 s:  -26.9 dB   (drop -0.1 dB)
+
+=== Freeze: delay (every style, Tape) keeps its loop for 8 s ===
+  Single     1-2 s:  -26.4 dB   7.5-8.5 s:  -26.5 dB   (drop 0.1 dB)
+  Dual       1-2 s:  -26.5 dB   7.5-8.5 s:  -26.7 dB   (drop 0.1 dB)
+  Ratio      1-2 s:  -26.5 dB   7.5-8.5 s:  -26.7 dB   (drop 0.1 dB)
+  PingPong   1-2 s:  -29.4 dB   7.5-8.5 s:  -29.5 dB   (drop 0.1 dB)
+  Quad       1-2 s:  -29.4 dB   7.5-8.5 s:  -29.6 dB   (drop 0.1 dB)
+  Rhythm     1-2 s:  -25.3 dB   7.5-8.5 s:  -25.3 dB   (drop -0.0 dB)
+
+=== Reverb ducker and auto gate ===
+  duck: wet while playing -9.5 dB -> -19.9 dB (10.4 dB less)
+  gate 200 ms: tail 1-2 s -42.6 dB -> -168.7 dB
+
+=== Bleed (engine cross-feedback) ===
+  routing 0: tail 5-8 s  bleed 0: -30.5 dB  bleed 100 %: -17.8 dB, peak 0.97, finite yes
+  routing 1: tail 5-8 s  bleed 0: -27.7 dB  bleed 100 %: -12.6 dB, peak 1.28, finite yes
+  routing 2: tail 5-8 s  bleed 0: -25.8 dB  bleed 100 %: -11.6 dB, peak 1.18, finite yes
+
+=== Colour EQ, Pan, Wide, Distance ===
+  low shelf +9 dB  -> 40-150 Hz band +7.3 dB
+  high shelf -9 dB -> 9-16 kHz band -6.5 dB
+  bell +9 dB @1k   -> 0.8-1.25 kHz band +6.9 dB
+  tilt +6 dB       -> high/low balance +5.3 dB
+  side-only low cut -> side lows -7.2 dB, mid lows +0.0 dB
+  pan 100 % R      -> L -200.0 dB, R 23.3 dB
+  wide 100 %       -> side +6.2 dB, mid (mono sum) +0.00 dB
+  delay pan 100 % L -> L 17.1 dB, R -200.0 dB
+  distance 100 %   -> dry lows -9.1 dB, dry highs -20.1 dB
+
+=== Idle sleep (CPU saving on silence) ===
+  reverb: asleep after silence: yes, CPU asleep 0.006 %, wake-up energy 6.41 dB vs control 6.41 dB
+  delay: asleep after silence: yes, CPU asleep 0.007 %, wake-up max diff vs fresh engine 0.00e+00
+
+ALL TESTS PASSED (0 failures)

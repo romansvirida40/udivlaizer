@@ -1,0 +1,13 @@
+house centre on screen: 469, 436   echo #1 centre: 600, 374   copies 3
+drag house  : rv_size 0.300 -> 0.675 (expected 0.675)  OK
+drag echo   : division 10 -> 14 (expected +4), feedback 0.400 -> 0.600 (expected +0.200)  OK
+drag space  : parameters unchanged  OK
+paint       : stage frame 14.2 ms, region under a card 0.18 ms
+   steady-camera frame, skip mask  0: 8.4 ms
+   steady-camera frame, skip mask  1: 6.3 ms
+   steady-camera frame, skip mask  2: 7.1 ms
+   steady-camera frame, skip mask  4: 7.5 ms
+   steady-camera frame, skip mask  8: 4.9 ms
+   steady-camera frame, skip mask 16: 8.2 ms
+   steady-camera frame, skip mask 31: 1.6 ms
+INTERACTION TEST PASSED

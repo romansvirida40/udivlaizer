@@ -1,0 +1,5 @@
+build*/
+shots/
+*.user
+.vs/
+.vscode/
