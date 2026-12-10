@@ -723,10 +723,10 @@ void UdivlaizerEditor::layoutContent()
     viewBoth.setBounds (326 + dx, 671, 46, 30);
     viewRv.setBounds (374 + dx, 671, 56, 30);
     viewDl.setBounds (432 + dx, 671, 50, 30);
-    routing->setBounds (490 + dx, 670, 200, 32);
-    bleedSlider->setBounds (700 + dx, 672, 124, 28);
-    advancedBtn.setBounds (832 + dx, 671, 30, 30);
-    browserBtn.setBounds (864 + dx, 671, 30, 30);
+    routing->setBounds (490 + dx, 670, 180, 32);
+    bleedSlider->setBounds (680 + dx, 672, 122, 28);
+    advancedBtn.setBounds (812 + dx, 673, 26, 26);   // icons stay inside the capsule (it ends at 884)
+    browserBtn.setBounds (842 + dx, 673, 26, 26);
 
     // space macros (stage bottom centre, just above the dock)
     distanceKnob->setBounds (474 + dx, 520, 116, 138);
@@ -828,7 +828,7 @@ void UdivlaizerEditor::paintChrome (juce::Graphics& g, int which)
     auto d = juce::Rectangle<float> (16.0f, 4.0f, 568.0f, 44.0f);
     theme::drawGlass (g, d, 22.0f, {}, 0.03f);
     g.setColour (juce::Colours::white.withAlpha (0.07f));
-    for (float x : { 185.0f, 396.0f, 528.0f }) g.drawVerticalLine ((int) x, 14.0f, 38.0f);
+    for (float x : { 185.0f, 376.0f, 506.0f }) g.drawVerticalLine ((int) x, 14.0f, 38.0f);
 }
 
 void UdivlaizerEditor::updatePresetLabel()
