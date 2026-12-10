@@ -5,6 +5,7 @@
 //         extreme feedback stability, random automation, denormal behaviour, CPU load.
 #include "ReverbEngine.h"
 #include "DelayEngine.h"
+#include <memory>
 #include "Router.h"
 
 #include <chrono>
@@ -325,6 +326,26 @@ static void testDelay()
 }
 
 //==============================================================================
+static void testPingPongBalance()
+{
+    DenormalGuard dg;
+    std::printf ("\n=== Delay: Ping Pong L/R balance (mono input) ===\n");
+    const float fs = 48000.0f;
+    std::vector<float> in ((size_t) (fs * 4.0f), 0.0f), l, r;
+    for (int i = 0; i < 200; ++i) in[(size_t) i] = 0.5f * std::sin ((float) i * 0.3f);
+    for (float fb : { 0.0f, 0.4f, 0.7f })
+    {
+        auto d = std::make_unique<DelayEngine>();
+        DelayParams p; p.style = (int) DelayStyle::PingPong; p.timeMs = 250.0f; p.feedback = fb;
+        runDelay (*d, p, fs, in, l, r);
+        double eL = 0.0, eR = 0.0;
+        for (size_t i = 0; i < l.size(); ++i) { eL += (double) l[i] * l[i]; eR += (double) r[i] * r[i]; }
+        const double db = 10.0 * std::log10 ((eL + 1e-20) / (eR + 1e-20));
+        std::printf ("  feedback %3.0f %%: L/R energy %+.1f dB\n", fb * 100.0f, db);
+        CHECK (std::abs (db) < 3.0, "ping pong unbalanced at feedback %.1f: L/R %+.1f dB", fb, db);
+    }
+}
+
 static void testAutomationAndCpu()
 {
     std::printf ("\n=== Random automation stress (every block, 30 s, 48 kHz, 128-sample blocks) ===\n");
@@ -656,6 +677,7 @@ int main()
 {
     testReverb();
     testDelay();
+    testPingPongBalance();
     testAutomationAndCpu();
     testPackage();
     testPlacement();

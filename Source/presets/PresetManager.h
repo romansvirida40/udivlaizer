@@ -61,7 +61,13 @@ public:
     void pollModified() { if (touched.exchange (false)) markModified(); }
 
 private:
-    void applyValues (const std::vector<std::pair<juce::String, float>>& realValues, bool resetOthers);
+    /** scope: "" = every parameter, "rv_" = reverb section only, "dl_" = delay section only. */
+    void applyValues (const std::vector<std::pair<juce::String, float>>& realValues, bool resetOthers, const juce::String& scope = {});
+public:
+    /** Which parameters a factory preset of this category touches: reverb categories only the
+        reverb section, "Delay" only the delay section, Init / Combo everything. */
+    static juce::String scopeForCategory (const juce::String& category);
+private:
     void applyParamTree (const juce::ValueTree& tree);
     juce::ValueTree captureParams() const;
     void setCurrent (int index);

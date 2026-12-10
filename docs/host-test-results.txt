@@ -4,7 +4,7 @@ Parameters exposed to host: 91
 [layouts]
   2 in / 2 out: layout ok, audio ok, peak 0.640
   1 in / 2 out: layout ok, audio ok, peak 0.659
-  1 in / 1 out: layout ok, audio ok, peak 0.550
+  1 in / 1 out: layout ok, audio ok, peak 0.552
 
 [sample rates x block sizes]
     44.1 kHz: 16 64 441 1024 4096  var-blocks ok
@@ -18,7 +18,7 @@ Parameters exposed to host: 91
   finite yes, peak 1.345 (safety limiter on by default)
 
 [state save / restore]
-  state size 6013 bytes, mismatched parameters after restore: 0
+  state size 6028 bytes, mismatched parameters after restore: 0
   fresh instance restore mismatches: 0
 
 [bypass]
@@ -28,6 +28,6 @@ Parameters exposed to host: 91
   editor 1200x720, resizable yes
 
 [cpu, default preset, 48 kHz, block 256]
-  2.02 % of one core in real time
+  1.65 % of one core in real time
 
 HOST TEST PASSED (0 failures)

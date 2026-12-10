@@ -122,6 +122,7 @@ void UdivlaizerProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
     auto state = apvts.copyState();
     state.setProperty ("presetName", presets.getCurrentName(), nullptr);
+    state.setProperty ("uiView", uiView.load(), nullptr);
     if (auto xml = state.createXml())
         copyXmlToBinary (*xml, destData);
 }
@@ -131,7 +132,9 @@ void UdivlaizerProcessor::setStateInformation (const void* data, int sizeInBytes
     if (auto xml = getXmlFromBinary (data, sizeInBytes))
         if (xml->hasTagName (apvts.state.getType()))
         {
-            apvts.replaceState (juce::ValueTree::fromXml (*xml));
+            auto tree = juce::ValueTree::fromXml (*xml);
+            uiView.store (juce::jlimit (0, 2, (int) tree.getProperty ("uiView", 0)));
+            apvts.replaceState (tree);
             presets.restoreFromState();
         }
 }

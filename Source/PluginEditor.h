@@ -110,6 +110,9 @@ private:
     void showPresetMenu();
     void showFileMenu();
     void toggleOverlay (juce::Component& c);
+    void setViewMode (int mode);          // 0 both, 1 reverb only, 2 delay only
+    int viewMode = 0;
+    std::vector<juce::Component*> rvCard, dlCard;
     void handleTap();
 
     UdivlaizerProcessor& proc;

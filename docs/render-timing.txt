@@ -1,0 +1,5 @@
+preset switch + full editor repaint @1.0x: 18.3 ms
+preset switch + full editor repaint @1.5x: 36.4 ms
+render @1.0x: steady 4.6 ms, during preset switch avg 9.1 ms (worst 10.3 ms)
+render @1.5x: steady 7.2 ms, during preset switch avg 11.4 ms (worst 12.2 ms)
+render @2.0x: steady 6.6 ms, during preset switch avg 11.9 ms (worst 17.6 ms)

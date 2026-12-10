@@ -96,44 +96,49 @@ Palace           NOW     0.163     1.96   0.8787    0.027     1.322
    192.0 kHz 5 s quad tape: peak 0.044 ok
 
 === Delay: parameters audibly change the output (Tape / PingPong) ===
-  time       relative change 2.000
-  feedback   relative change 0.873
-  width      relative change 1.265
-  spread     relative change 0.894
-  crossfeed  relative change 1.568
-  drive      relative change 0.437
-  age        relative change 1.545
-  era        relative change 0.494
-  wow        relative change 2.117
-  flutter    relative change 1.850
-  diffAmount relative change 1.447
-  diffSize   relative change 1.907
-  lowCut     relative change 0.823
-  highCut    relative change 0.527
-  groove     relative change 1.697
-  feel       relative change 2.019
-  accent     relative change 0.515
-  shape(rhythm) relative change 0.558
-  prime      relative change 1.494
-  pattern    relative change 0.854
-  pitch      relative change 1.442
-  duck       wet RMS ducked 0.306 vs 0.557
-  tap3 off   relative change 0.375
+  time       relative change 1.982
+  feedback   relative change 0.636
+  width      relative change 1.216
+  spread     relative change 1.172
+  crossfeed  relative change 1.392
+  drive      relative change 0.418
+  age        relative change 1.558
+  era        relative change 0.469
+  wow        relative change 2.113
+  flutter    relative change 1.881
+  diffAmount relative change 1.499
+  diffSize   relative change 1.923
+  lowCut     relative change 0.898
+  highCut    relative change 0.607
+  groove     relative change 1.390
+  feel       relative change 2.000
+  accent     relative change 0.392
+  shape(rhythm) relative change 0.563
+  prime      relative change 1.484
+  pattern    relative change 1.097
+  pitch      relative change 1.418
+  duck       wet RMS ducked 0.306 vs 0.558
+  tap3 off   relative change 0.389
+
+=== Delay: Ping Pong L/R balance (mono input) ===
+  feedback   0 %: L/R energy +2.1 dB
+  feedback  40 %: L/R energy +2.1 dB
+  feedback  70 %: L/R energy +2.0 dB
 
 === Random automation stress (every block, 30 s, 48 kHz, 128-sample blocks) ===
   finite: yes, peak 0.18, largest sample step 0.20
 
 === CPU (single core, 10 s of stereo audio at 48 kHz, block 256) ===
-  reverb Concert Hall                1.22 % of real time
-  reverb Smooth Plate                1.79 % of real time
-  reverb Cathedral                   2.16 % of real time
-  reverb Nonlin                      1.50 % of real time
-  delay quad Tape                    1.59 % of real time
-  delay quad Ghost                   2.07 % of real time
-  delay quad Reverse Pitch           1.99 % of real time
+  reverb Concert Hall                1.07 % of real time
+  reverb Smooth Plate                1.56 % of real time
+  reverb Cathedral                   1.84 % of real time
+  reverb Nonlin                      1.23 % of real time
+  delay quad Tape                    1.29 % of real time
+  delay quad Ghost                   1.67 % of real time
+  delay quad Reverse Pitch           1.54 % of real time
 
 === Denormals: 20 s of silence after a burst ===
-  cathedral tail into silence: 2.17 % real time
+  cathedral tail into silence: 1.77 % real time
 
 === Freeze: reverb (all algorithms) keeps its tail for 8 s ===
   Concert Hall      1.0 s:  -26.8 dB   8.0 s:  -26.9 dB   (drop 0.1 dB)
@@ -160,7 +165,7 @@ Palace           NOW     0.163     1.96   0.8787    0.027     1.322
   Single     1-2 s:  -26.4 dB   7.5-8.5 s:  -26.5 dB   (drop 0.1 dB)
   Dual       1-2 s:  -26.5 dB   7.5-8.5 s:  -26.7 dB   (drop 0.1 dB)
   Ratio      1-2 s:  -26.5 dB   7.5-8.5 s:  -26.7 dB   (drop 0.1 dB)
-  PingPong   1-2 s:  -29.4 dB   7.5-8.5 s:  -29.5 dB   (drop 0.1 dB)
+  PingPong   1-2 s:  -26.9 dB   7.5-8.5 s:  -27.0 dB   (drop 0.1 dB)
   Quad       1-2 s:  -29.4 dB   7.5-8.5 s:  -29.6 dB   (drop 0.1 dB)
   Rhythm     1-2 s:  -25.3 dB   7.5-8.5 s:  -25.3 dB   (drop -0.0 dB)
 
@@ -169,9 +174,9 @@ Palace           NOW     0.163     1.96   0.8787    0.027     1.322
   gate 200 ms: tail 1-2 s -42.6 dB -> -168.7 dB
 
 === Bleed (engine cross-feedback) ===
-  routing 0: tail 5-8 s  bleed 0: -30.5 dB  bleed 100 %: -17.8 dB, peak 0.97, finite yes
-  routing 1: tail 5-8 s  bleed 0: -27.7 dB  bleed 100 %: -12.6 dB, peak 1.28, finite yes
-  routing 2: tail 5-8 s  bleed 0: -25.8 dB  bleed 100 %: -11.6 dB, peak 1.18, finite yes
+  routing 0: tail 5-8 s  bleed 0: -30.6 dB  bleed 100 %: -17.8 dB, peak 0.97, finite yes
+  routing 1: tail 5-8 s  bleed 0: -27.7 dB  bleed 100 %: -12.5 dB, peak 1.27, finite yes
+  routing 2: tail 5-8 s  bleed 0: -25.7 dB  bleed 100 %: -11.5 dB, peak 1.17, finite yes
 
 === Colour EQ, Pan, Wide, Distance ===
   low shelf +9 dB  -> 40-150 Hz band +7.3 dB
@@ -185,7 +190,7 @@ Palace           NOW     0.163     1.96   0.8787    0.027     1.322
   distance 100 %   -> dry lows -9.1 dB, dry highs -20.1 dB
 
 === Idle sleep (CPU saving on silence) ===
-  reverb: asleep after silence: yes, CPU asleep 0.006 %, wake-up energy 6.41 dB vs control 6.41 dB
-  delay: asleep after silence: yes, CPU asleep 0.007 %, wake-up max diff vs fresh engine 0.00e+00
+  reverb: asleep after silence: yes, CPU asleep 0.005 %, wake-up energy 6.41 dB vs control 6.41 dB
+  delay: asleep after silence: yes, CPU asleep 0.006 %, wake-up max diff vs fresh engine 6.61e-09
 
 ALL TESTS PASSED (0 failures)

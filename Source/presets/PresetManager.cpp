@@ -68,20 +68,30 @@ void PresetManager::setCurrent (int index)
     sendChangeMessage();
 }
 
-void PresetManager::applyValues (const std::vector<std::pair<juce::String, float>>& values, bool resetOthers)
+juce::String PresetManager::scopeForCategory (const juce::String& category)
 {
+    if (category == "Init" || category == "Combo") return {};
+    if (category == "Delay") return "dl_";
+    return "rv_";
+}
+
+void PresetManager::applyValues (const std::vector<std::pair<juce::String, float>>& values, bool resetOthers, const juce::String& scope)
+{
+    auto inScope = [&scope] (const juce::String& id) { return scope.isEmpty() || id.startsWith (scope); };
     applying.store (true);
     if (auto* um = apvts.undoManager) um->beginNewTransaction ("Load preset");
 
     if (resetOthers)
         for (auto* p : apvts.processor.getParameters())
             if (auto* rp = dynamic_cast<juce::RangedAudioParameter*> (p))
-                if (rp->paramID != "master_bypass")
+                if (rp->paramID != "master_bypass" && inScope (rp->paramID) && rp->getValue() != rp->getDefaultValue())
                     rp->setValueNotifyingHost (rp->getDefaultValue());
 
     for (const auto& [id, v] : values)
-        if (auto* rp = apvts.getParameter (id))
-            rp->setValueNotifyingHost (rp->convertTo0to1 (v));
+        if (inScope (id))
+            if (auto* rp = apvts.getParameter (id))
+                if (const float nv = rp->convertTo0to1 (v); nv != rp->getValue())
+                    rp->setValueNotifyingHost (nv);
     applying.store (false);
     touched.store (false);
 }
@@ -108,8 +118,9 @@ void PresetManager::loadPreset (int index)
     if (p.factory)
     {
         std::vector<std::pair<juce::String, float>> vals;
-        for (const auto& [id, v] : getFactoryPresets()[(size_t) p.factoryIndex].values) vals.push_back ({ id, v });
-        applyValues (vals, true);
+        const auto& fp = getFactoryPresets()[(size_t) p.factoryIndex];
+        for (const auto& [id, v] : fp.values) vals.push_back ({ id, v });
+        applyValues (vals, true, scopeForCategory (fp.category));
     }
     else if (auto xml = juce::XmlDocument::parse (p.file))
     {

@@ -55,6 +55,9 @@ public:
 
     const udv::ParamCache& getParams() const noexcept { return params; }
 
+    /** Editor view: 0 = Reverb + Delay, 1 = Reverb only, 2 = Delay only (saved with the project). */
+    std::atomic<int> uiView { 0 };
+
 private:
     void parameterValueChanged (int, float) override { presets.noteParameterTouched(); }
     void parameterGestureChanged (int, bool) override {}

@@ -455,7 +455,12 @@ UdivlaizerEditor::UdivlaizerEditor (UdivlaizerProcessor& p) : AudioProcessorEdit
 
     // ---------- chrome (glass) above the scene
     int w = 0;
-    for (auto* c : { &chromeTop, &chromeLeft, &chromeRight, &chromeDock }) { c->owner = this; c->which = w++; content.addAndMakeVisible (*c); }
+    for (auto* c : { &chromeTop, &chromeLeft, &chromeRight, &chromeDock })
+    {
+        c->owner = this; c->which = w++;
+        c->setBufferedToImage (true);   // static glass (shadow, gradients, grain): cached, not redrawn under every knob change
+        content.addAndMakeVisible (*c);
+    }
     chromeTop.setOpaque (true);
 
     // ---------- header
@@ -555,13 +560,12 @@ UdivlaizerEditor::UdivlaizerEditor (UdivlaizerProcessor& p) : AudioProcessorEdit
         b->setRadioGroupId (4711);
         content.addAndMakeVisible (*b);
     }
-    viewBoth.setTooltip (ru ("Показать Reverb и Delay"));
-    viewRv.setTooltip (ru ("Показать только пространство Reverb"));
-    viewDl.setTooltip (ru ("Показать только фантомные копии Delay"));
-    viewBoth.setToggleState (true, juce::dontSendNotification);
-    viewBoth.onClick = [this] { viz->setView (HouseVisualizer::View::Both); };
-    viewRv.onClick   = [this] { viz->setView (HouseVisualizer::View::Reverb); };
-    viewDl.onClick   = [this] { viz->setView (HouseVisualizer::View::Delay); };
+    viewBoth.setTooltip (ru ("Обе панели: Reverb слева, Delay справа"));
+    viewRv.setTooltip (ru ("Только Reverb: панель Delay скрыта, сцена крупнее, в ней только дом"));
+    viewDl.setTooltip (ru ("Только Delay: панель Reverb скрыта, сцена крупнее, в ней копии-эхо"));
+    viewBoth.onClick = [this] { setViewMode (0); };
+    viewRv.onClick   = [this] { setViewMode (1); };
+    viewDl.onClick   = [this] { setViewMode (2); };
     routing = std::make_unique<SegmentedChoice> (s, ids::routing, juce::StringArray { "PARALLEL", "REV > DLY", "DLY > REV" }, theme::rose);
     routing->setTooltip (ru ("Маршрутизация: параллельно, Reverb затем Delay, Delay затем Reverb"));
     bleedSlider = std::make_unique<PillSlider> (s, ids::bleed, "BLEED", theme::rvHot1, theme::dlHot1,
@@ -573,7 +577,7 @@ UdivlaizerEditor::UdivlaizerEditor (UdivlaizerProcessor& p) : AudioProcessorEdit
         ru ("Distance — отодвинуть звук вглубь / за спину слушателя.\nСухой сигнал темнеет и тише, ранние отражения слабеют и приходят позже, хвост получает поглощение воздуха и больше веса. Сцена отъезжает и уходит в туман."),
         false, KnobKind::SpaceMacro);
     wideKnob = std::make_unique<Knob> (s, ids::wide, "Wide",
-        ru ("Wide — разнести эффекты за пределы колонок.\nУсиливает боковую (Side) составляющую реверберации и эха и добавляет декоррелированный слой. Моно-сумма не меняется. Свет дома расходится в стороны."),
+        ru ("Wide — разнести эффекты за пределы колонок.\nУсиливает боковую (Side) составляющую реверберации и эха и добавляет декоррелированный слой. Моно-сумма не меняется. На земле перед домом дуга стерео-поля выходит за отметки колонок."),
         false, KnobKind::SpaceMacro);
     for (auto* k : { distanceKnob.get(), wideKnob.get() })
     {
@@ -590,7 +594,15 @@ UdivlaizerEditor::UdivlaizerEditor (UdivlaizerProcessor& p) : AudioProcessorEdit
     advancedBtn.onClick = [this] { toggleOverlay (*advanced); };
     browserBtn.onClick = [this] { toggleOverlay (*browser); };
 
-    layoutContent();
+    rvCard = { &chromeLeft, rvPower.get(), rvFreeze.get(), rvAlgo.get(), rvColor.get(), &curveDecayBtn, &curveEqBtn };
+    for (auto& k : rvHero) rvCard.push_back (k.get());
+    for (auto& k : rvKnobs) rvCard.push_back (k.get());
+    dlCard = { &chromeRight, dlPower.get(), dlFreeze.get(), dlStyle.get(), dlMode.get(), dlDiv.get(), syncBtn.get(), primeBtn.get(), &tapBtn, timeline.get() };
+    for (auto& k : dlHero) dlCard.push_back (k.get());
+    for (auto& k : dlKnobs) dlCard.push_back (k.get());
+
+    viewMode = juce::jlimit (0, 2, proc.uiView.load());
+    setViewMode (viewMode);
     proc.presets.addChangeListener (this);
     updatePresetLabel();
 
@@ -622,6 +634,23 @@ void UdivlaizerEditor::toggleOverlay (juce::Component& c)
     wideKnob->setVisible (! show);
 }
 
+void UdivlaizerEditor::setViewMode (int mode)
+{
+    viewMode = juce::jlimit (0, 2, mode);
+    proc.uiView.store (viewMode);
+    viewBoth.setToggleState (viewMode == 0, juce::dontSendNotification);
+    viewRv.setToggleState (viewMode == 1, juce::dontSendNotification);
+    viewDl.setToggleState (viewMode == 2, juce::dontSendNotification);
+    viz->setView (viewMode == 1 ? HouseVisualizer::View::Reverb : viewMode == 2 ? HouseVisualizer::View::Delay : HouseVisualizer::View::Both);
+    for (auto* c : rvCard) c->setVisible (viewMode != 2);
+    for (auto* c : dlCard) c->setVisible (viewMode != 1);
+    const bool eq = curveEqBtn.getToggleState();
+    curve->setVisible (viewMode != 2 && ! eq);
+    eqCurve->setVisible (viewMode != 2 && eq);
+    layoutContent();
+    content.repaint();
+}
+
 void UdivlaizerEditor::resized()
 {
     const float sc = (float) getWidth() / (float) kW;
@@ -631,12 +660,16 @@ void UdivlaizerEditor::resized()
 
 void UdivlaizerEditor::layoutContent()
 {
+    // the stage takes the space of a hidden card; the dock and the space macros stay centred on it
+    const auto stageR = viewMode == 1 ? juce::Rectangle<int> (300, 56, 900, 604)
+                      : viewMode == 2 ? juce::Rectangle<int> (0, 56, 900, 604) : kStage;
+    const int dx = stageR.getCentreX() - kStage.getCentreX();
     viz->setBounds (0, 0, kW, kH);
-    viz->setStage (kStage);
+    viz->setStage (stageR);
     chromeTop.setBounds (0, 0, kW, 56);
     chromeLeft.setBounds (0, 56, 300, 664);
     chromeRight.setBounds (900, 56, 300, 664);
-    chromeDock.setBounds (300, 660, 600, 60);
+    chromeDock.setBounds (300 + dx, 660, 600, 60);
 
     // header
     prevBtn.setBounds (336, 15, 26, 26);
@@ -680,20 +713,20 @@ void UdivlaizerEditor::layoutContent()
     placeGrid (dlKnobs, { 920, 418, 252, 264 }, 4, 88);
 
     // dock (glass capsule x 316..884, y 664..708)
-    viewBoth.setBounds (326, 671, 46, 30);
-    viewRv.setBounds (374, 671, 56, 30);
-    viewDl.setBounds (432, 671, 50, 30);
-    routing->setBounds (490, 670, 200, 32);
-    bleedSlider->setBounds (700, 672, 124, 28);
-    advancedBtn.setBounds (832, 671, 30, 30);
-    browserBtn.setBounds (864, 671, 30, 30);
+    viewBoth.setBounds (326 + dx, 671, 46, 30);
+    viewRv.setBounds (374 + dx, 671, 56, 30);
+    viewDl.setBounds (432 + dx, 671, 50, 30);
+    routing->setBounds (490 + dx, 670, 200, 32);
+    bleedSlider->setBounds (700 + dx, 672, 124, 28);
+    advancedBtn.setBounds (832 + dx, 671, 30, 30);
+    browserBtn.setBounds (864 + dx, 671, 30, 30);
 
     // space macros (stage bottom centre, just above the dock)
-    distanceKnob->setBounds (474, 520, 116, 138);
-    wideKnob->setBounds (610, 520, 116, 138);
+    distanceKnob->setBounds (474 + dx, 520, 116, 138);
+    wideKnob->setBounds (610 + dx, 520, 116, 138);
 
-    advanced->setBounds (306, 64, 588, 590);
-    browser->setBounds (306, 64, 588, 590);
+    advanced->setBounds (306 + dx, 64, 588, 590);
+    browser->setBounds (306 + dx, 64, 588, 590);
 }
 
 void UdivlaizerEditor::showCurve (bool eq)

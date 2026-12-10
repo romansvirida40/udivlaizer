@@ -3,6 +3,8 @@
 // Usage: udv_snapshot <outputDir>
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include <map>
+#include <typeinfo>
 
 namespace
 {
@@ -33,6 +35,7 @@ void runAudio (UdivlaizerProcessor& p, UdivlaizerEditor& ed, float seconds, floa
         }
         p.processBlock (buf, midi);
         ed.getVisualizer().step (0.025f);
+        ed.getVisualizer().markDirty();
         t += 0.025f;
     }
 }
@@ -130,7 +133,7 @@ int main (int argc, char** argv)
         // 5) paint cost
         {
             const auto t0 = juce::Time::getMillisecondCounterHiRes();
-            for (int i = 0; i < 20; ++i) { viz.step (0.025f); juce::Image im (juce::Image::ARGB, 1200, 720, true); juce::Graphics g (im); g.reduceClipRegion (juce::Rectangle<int> (300, 56, 600, 604)); viz.paintEntireComponent (g, false); }
+            for (int i = 0; i < 20; ++i) { viz.step (0.025f); viz.markDirty(); juce::Image im (juce::Image::ARGB, 1200, 720, true); juce::Graphics g (im); g.reduceClipRegion (juce::Rectangle<int> (300, 56, 600, 604)); viz.paintEntireComponent (g, false); }
             const auto t1 = juce::Time::getMillisecondCounterHiRes();
             for (int i = 0; i < 20; ++i) { juce::Image im (juce::Image::ARGB, 1200, 720, true); juce::Graphics g (im); g.reduceClipRegion (juce::Rectangle<int> (20, 420, 60, 80)); viz.paintEntireComponent (g, false); }
             const auto t2 = juce::Time::getMillisecondCounterHiRes();
@@ -140,7 +143,7 @@ int main (int argc, char** argv)
                 udv::HouseVisualizer::debugSkip = mask;
                 const auto a0 = juce::Time::getMillisecondCounterHiRes();
                 juce::Image im (juce::Image::ARGB, 1200, 720, true);
-                for (int i = 0; i < 60; ++i) { juce::Graphics g (im); g.reduceClipRegion (juce::Rectangle<int> (300, 56, 600, 604)); viz.paintEntireComponent (g, false); }
+                for (int i = 0; i < 60; ++i) { viz.markDirty(); juce::Graphics g (im); g.reduceClipRegion (juce::Rectangle<int> (300, 56, 600, 604)); viz.paintEntireComponent (g, false); }
                 std::printf ("   steady-camera frame, skip mask %2d: %.1f ms\n", mask, (juce::Time::getMillisecondCounterHiRes() - a0) / 60.0);
             }
             udv::HouseVisualizer::debugSkip = 0;
@@ -222,6 +225,89 @@ int main (int argc, char** argv)
     save (*ed, out, "06_distance_wide_eq");
     for (auto* c : ed->getContent().getChildren())
         if (auto* b = dynamic_cast<juce::TextButton*> (c)) if (b->getButtonText() == "DECAY") { b->setToggleState (true, juce::dontSendNotification); b->onClick(); }
+
+    setParam (proc, "distance", 0.0f); setParam (proc, "wide", 0.0f);
+
+    // Size grows the FLOOR AREA (Modern Room): 0 / 50 / 100 %
+    loadByName ("Modern Room");
+    setParam (proc, "dl_on", 1.0f);
+    for (float sz : { 0.0f, 0.5f, 1.0f })
+    {
+        setParam (proc, "rv_size", sz);
+        runAudio (proc, *ed, 2.0f, 0.6f);
+        save (*ed, out, "size_room_" + juce::String (juce::roundToInt (sz * 100.0f)));
+    }
+    setParam (proc, "wide", 0.0f);
+    runAudio (proc, *ed, 1.0f, 0.0f);
+    setParam (proc, "wide", 1.0f);
+    runAudio (proc, *ed, 1.5f, 0.6f);
+    save (*ed, out, "wide_100");
+    setParam (proc, "wide", 0.0f);
+
+    // view modes: Reverb only / Delay only (the other card is hidden, the stage grows)
+    {
+        auto clickView = [&] (const juce::String& txt)
+        {
+            for (auto* c : ed->getContent().getChildren())
+                if (auto* b = dynamic_cast<juce::TextButton*> (c)) if (b->getButtonText() == txt) b->onClick();
+        };
+        loadByName ("Ping Pong Quarter");
+        loadByName ("Concert Hall");           // reverb preset keeps the delay section
+        setParam (proc, "dl_feedback", 0.6f); setParam (proc, "dl_mix", 0.5f);
+        runAudio (proc, *ed, 2.5f, 0.8f);
+        save (*ed, out, "view_both_after_preset");
+        clickView ("REVERB");
+        runAudio (proc, *ed, 2.5f, 0.8f);
+        save (*ed, out, "view_reverb");
+        clickView ("DELAY");
+        runAudio (proc, *ed, 2.5f, 0.8f);
+        save (*ed, out, "view_delay");
+        clickView ("BOTH");
+        runAudio (proc, *ed, 1.0f, 0.0f);
+    }
+
+    // render cost: steady scene, preset switch (morph + re-framing), 1.5x HiDPI
+    {
+        auto& viz = ed->getVisualizer();
+        auto frame = [&] (float scale)
+        {
+            juce::Image im (juce::Image::ARGB, juce::roundToInt (1200 * scale), juce::roundToInt (720 * scale), true);
+            juce::Graphics g (im);
+            g.addTransform (juce::AffineTransform::scale (scale));
+            viz.markDirty();
+            viz.paintEntireComponent (g, false);
+            return viz.lastRenderMs;
+        };
+        for (float scale : { 1.0f, 1.5f })
+        {
+            const auto t0 = juce::Time::getMillisecondCounterHiRes();
+            for (int i = 0; i < 5; ++i) { loadByName (i % 2 ? "Cathedral" : "Echo Into Hall"); viz.markDirty(); auto im = ed->createComponentSnapshot (ed->getLocalBounds(), true, scale); }
+            std::printf ("preset switch + full editor repaint @%.1fx: %.1f ms\n", scale, (juce::Time::getMillisecondCounterHiRes() - t0) / 5.0);
+        }
+        {
+            std::map<juce::String, std::pair<double, int>> cost;
+            for (auto* c : ed->getContent().getChildren())
+            {
+                if (! c->isVisible()) continue;
+                juce::String n = typeid (*c).name();
+                if (auto* k = dynamic_cast<udv::Knob*> (c)) n = k->isHero() ? "Knob(hero)" : "Knob(small)";
+                const auto t0 = juce::Time::getMillisecondCounterHiRes();
+                for (int i = 0; i < 4; ++i) { juce::Image im (juce::Image::ARGB, c->getWidth() * 3 / 2 + 1, c->getHeight() * 3 / 2 + 1, true); juce::Graphics g (im); g.addTransform (juce::AffineTransform::scale (1.5f)); c->paintEntireComponent (g, true); }
+                auto& e = cost[n]; e.first += (juce::Time::getMillisecondCounterHiRes() - t0) / 4.0; e.second++;
+            }
+            for (auto& [n, e] : cost) if (e.first > 0.3) std::printf ("   paint @1.5x %-40s x%-3d %.2f ms total\n", n.toRawUTF8(), e.second, e.first);
+        }
+        for (float scale : { 1.0f, 1.5f, 2.0f })
+        {
+            loadByName ("Echo Into Hall");
+            runAudio (proc, *ed, 2.0f, 0.5f);
+            double steady = 0.0, sw = 0.0, worst = 0.0;
+            for (int i = 0; i < 20; ++i) { viz.step (0.033f); steady += frame (scale); }
+            loadByName ("Cathedral");
+            for (int i = 0; i < 20; ++i) { viz.step (0.033f); const double ms = frame (scale); sw += ms; worst = std::max (worst, ms); }
+            std::printf ("render @%.1fx: steady %.1f ms, during preset switch avg %.1f ms (worst %.1f ms)\n", scale, steady / 20.0, sw / 20.0, worst);
+        }
+    }
 
     // 4..8: architectures
     for (auto n : { "Cathedral", "Classic Plate", "Palace", "Sanctuary", "Random Space", "Stone Chamber", "Modern Room" })

@@ -70,11 +70,13 @@ int computeEchoTimeline (const DelayParams& p, float* timesMs, float* levels, in
     const float gr = styleHasGroove (p.style) ? 0.5f * clampf (p.groove, 0.0f, 1.0f) : 0.0f;
     float a, b; accentGains (p.accent, a, b);
     float acc = 0.0f, g = 1.0f;
-    for (int k = 1; k <= maxEchoes; ++k, g *= fb)
+    const bool pingPong = p.style == (int) DelayStyle::PingPong;
+    for (int k = 1; k <= maxEchoes; ++k)
     {
         acc += (k % 2 == 1) ? t * (1.0f + gr) : t * (1.0f - gr);
         timesMs[n] = acc;
         levels[n++] = g * ((k % 2 == 1) ? a : b);
+        if (! pingPong || k % 2 == 0) g *= pingPong ? fb * fb : fb;   // ping-pong: equal pairs L / R
     }
     return n;
 }
@@ -573,9 +575,12 @@ void DelayEngine::processAwake (const float* inL, const float* inR, float* wetL,
                     outR = accA * y[1] + accB * y[3];
                     break;
                 case DelayStyle::PingPong:
+                    // balanced ping-pong: the right line takes the left echo at unity (the two echoes of a
+                    // bounce are equally loud), the full round trip costs feedback^2 -> same decay per second
+                    // as before, but both ears get the same energy (was ~9 dB louder on the left).
                     in[0] = 0.5f * (xl + xr);
-                    f[0] = (1.0f - c) * y[1] + c * y[0];
-                    f[1] = (1.0f - c) * y[0] + c * y[1];
+                    f[0] = fbk * (1.0f - c) * y[1] + c * y[0];
+                    f[1] = (1.0f - c) * y[0] + c * fbk * y[1];   // applied without the feedback gain below
                     outL = accA * y[0]; outR = accB * y[1];
                     break;
                 case DelayStyle::Quad:
@@ -617,7 +622,7 @@ void DelayEngine::processAwake (const float* inL, const float* inR, float* wetL,
             }
             for (int i = 0; i < activeLines; ++i)
             {
-                const float fbv = fbk * f[i];
+                const float fbv = (style == (int) DelayStyle::PingPong && i == 1) ? f[i] : fbk * f[i];
                 const float v = in[i] * (1.0f - fz) + fbv + (fr[i] - fbv) * fz;
                 lines[i].buf.push (1.6f * safetyClip (v * (1.0f / 1.6f)));
                 writePeak = std::max (writePeak, std::abs (v));
